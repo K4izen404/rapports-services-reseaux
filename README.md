@@ -20,8 +20,8 @@ Pour lire un rapport, clique sur le lien de sa branche dans le tableau ci-dessou
 | 1 | Mise en place du protocole SSH | [Branche `tp-ssh`](https://github.com/K4izen404/rapports-services-reseaux/tree/tp-ssh) |
 | 2 | Configuration et utilisation de VNC et noVNC | [Branche `tp-vnc-novnc`](https://github.com/K4izen404/rapports-services-reseaux/tree/tp-vnc-novnc) |
 | 3 | Configuration et utilisation de RDP | [Branche `tp-rdp`](https://github.com/K4izen404/rapports-services-reseaux/tree/tp-rdp) |
+| 4 | Service DHCP avec Kea | [Branche `tp-dhcp`](https://github.com/K4izen404/rapports-services-reseaux/tree/tp-dhcp) |
 
 ## Auteurs
 
-- Ehi Diamhen Winter
 - Mamadou DIA
