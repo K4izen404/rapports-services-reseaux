@@ -17,7 +17,6 @@
 **Mamadou DIA** — **Ehi Diamhen WINTER**
 
 **Enseignant :** Dr GUEYE
-**Date de rendu :** 16 décembre 2026
 **Dépôt Git :** `https://github.com/K4izen404/rapports-services-reseaux/tree/tp-smb`
 
 </div>
