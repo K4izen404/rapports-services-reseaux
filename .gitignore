@@ -1,0 +1,14 @@
+# --- Secrets : ne JAMAIS les versionner ---
+secrets.env
+*.env
+.smbcredentials*
+*credentials*
+*.key
+*.pem
+id_*
+# --- Captures réseau et divers ---
+*.pcap
+__pycache__/
+*.swp
+.vscode/
+.idea/

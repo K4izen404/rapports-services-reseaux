@@ -1,0 +1,11 @@
+[Unit]
+Description=noVNC (websockify) sur le port 6080 vers TigerVNC :2
+After=network.target
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/websockify --web=/usr/share/novnc/ 6080 localhost:5902
+Restart=on-failure
+
+[Install]
+WantedBy=multi-user.target

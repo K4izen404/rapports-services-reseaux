@@ -1,0 +1,31 @@
+# Source de vérité des droits. AUCUN mot de passe ici :
+# ils sont lus dans /etc/glsi/secrets.env (variables SMB_PASS_<NOM>).
+groupes:
+  - glsi
+  - direction
+
+utilisateurs:
+  - nom: bouki
+    groupes: [glsi]
+  - nom: toto
+    groupes: [glsi]
+  - nom: dg
+    groupes: [glsi, direction]
+
+partages:
+  projets:
+    chemin: /srv/samba/projets
+    groupe_proprietaire: glsi
+    chiffrement: desired
+    droits:
+      glsi: rw
+      direction: rw
+  direction:
+    chemin: /srv/samba/direction
+    groupe_proprietaire: direction
+    chiffrement: required
+    droits:
+      glsi: none
+      direction: rw
+  homes:
+    chiffrement: desired

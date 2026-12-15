@@ -1,0 +1,11 @@
+$TTL    86400
+@   IN  SOA srv.glsi.lan. admin.glsi.lan. (
+            2026121301 ; Serial
+            3600       ; Refresh
+            900        ; Retry
+            604800     ; Expire
+            86400 )    ; Negative Cache TTL
+@   IN  NS  srv.glsi.lan.
+1   IN  PTR pc-win.glsi.lan.
+10  IN  PTR srv.glsi.lan.
+50  IN  PTR cli-linux.glsi.lan.

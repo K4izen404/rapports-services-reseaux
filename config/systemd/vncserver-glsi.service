@@ -1,0 +1,14 @@
+[Unit]
+Description=TigerVNC (affichage :2, port 5902) pour __USER__
+After=network.target
+
+[Service]
+Type=forking
+User=__USER__
+PAMName=login
+ExecStartPre=-/usr/bin/vncserver -kill :2
+ExecStart=/usr/bin/vncserver :2 -localhost yes -geometry 1280x800 -depth 24
+ExecStop=/usr/bin/vncserver -kill :2
+
+[Install]
+WantedBy=multi-user.target

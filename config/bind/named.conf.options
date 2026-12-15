@@ -1,0 +1,12 @@
+acl "lan" { 127.0.0.0/8; 192.168.56.0/24; };
+
+options {
+    directory "/var/cache/bind";
+    listen-on { 127.0.0.1; 192.168.56.10; };
+    listen-on-v6 { none; };
+    allow-query { lan; };
+    recursion yes;
+    allow-recursion { lan; };
+    allow-transfer { none; };
+    forwarders { 1.1.1.1; 8.8.8.8; };
+};
