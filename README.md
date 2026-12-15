@@ -18,7 +18,7 @@
 
 **Enseignant :** Dr GUEYE
 **Date de rendu :** 16 décembre 2026
-**Dépôt Git :** `<URL du dépôt>`
+**Dépôt Git :** `https://github.com/K4izen404/rapports-services-reseaux/tree/tp-smb`
 
 </div>
 
@@ -285,7 +285,8 @@ Resolve-DnsName srv.glsi.lan
 Resolve-DnsName bureau.glsi.lan
 Test-NetConnection bureau.glsi.lan -Port 3389
 ```
-![[rsx/TP/rapport_tp_smarttech_v2/rapport_tp_smarttech/images/Capture d'écran 2026-12-14 022546.png]]
+
+![Règle NRPT et résolution Resolve-DnsName](images/Capture%20d%27%C3%A9cran%202026-12-14%20022546.png)
 
 ![Test de connexion depuis Windows](images/12_nrpt_windows.png)
 
@@ -320,11 +321,14 @@ ssh -o PubkeyAuthentication=no ehiwinter@srv.glsi.lan   # doit échouer : Permis
 ```
 
 La capture montre une connexion depuis PowerShell (`pc-win`) vers `srv` (Ubuntu 26.04.1 LTS) sans demande de mot de passe.
-![[rsx/TP/rapport_tp_smarttech_v2/rapport_tp_smarttech/images/Capture d'écran 2026-12-14 003614.png]]
-![[rsx/TP/rapport_tp_smarttech_v2/rapport_tp_smarttech/images/Capture d'écran 2026-12-14 003833.png]]
+
+![Clé Ed25519 sur pc-win](images/Capture%20d%27%C3%A9cran%202026-12-14%20003614.png)
+
+![Clé Ed25519 sur cli-linux](images/Capture%20d%27%C3%A9cran%202026-12-14%20003833.png)
 
 ![SSH depuis pc-win](images/13_ssh_cles_connexion.png)
-![[Capture d'écran 2026-12-14 021013.png]]
+
+![SSH depuis cli-linux vers srv](images/Capture%20d%27%C3%A9cran%202026-12-14%20021013.png)
 
 ### 5.2 XRDP (port 3389)
 
@@ -352,7 +356,8 @@ ss -tlnp | grep -E "5902|6080"
 ```
 
 Accès navigateur : `http://bureau.glsi.lan:6080/vnc.html`.
-![[Capture d'écran 2026-12-14 025904.png]]
+
+![Page noVNC sur bureau.glsi.lan:6080](images/Capture%20d%27%C3%A9cran%202026-12-14%20025904.png)
 
 ![noVNC dans le navigateur](images/16_vnc_novnc.png)
 
@@ -528,10 +533,11 @@ sleep 1
 strings /tmp/apres.pcap | grep CONFIDENTIEL || echo "[OK] Aucune donnee en clair : trafic chiffre SMB3"                                           # session chiffrée
 ```
 
-![[Image collée (6).png]]
+![tcpdump après chiffrement : aucune donnée en clair](images/Image%20coll%C3%A9e%20%286%29.png)
 
-![[Image collée (4).png]]
-![[Image collée (5).png]]
+![Exécution de provision-samba.py (1/2)](images/Image%20coll%C3%A9e%20%284%29.png)
+
+![Exécution de provision-samba.py (2/2)](images/Image%20coll%C3%A9e%20%285%29.png)
 
 ---
 
@@ -608,8 +614,9 @@ Test réalisé sur `cli-linux` : montage de `//srv.glsi.lan/projets` avec l'util
 
 ![Montage CIFS sur cli-linux (mot de passe masqué)](images/23_mount_cifs_cli_linux.png)
 
-![[Image collée (7).png]]
-![[Image collée (8).png]]
+![Ajout de l'entrée fstab et montage du partage Direction](images/Image%20coll%C3%A9e%20%287%29.png)
+
+![État du montage après redémarrage](images/Image%20coll%C3%A9e%20%288%29.png)
 
 ### 7.3 Tests automatisés depuis `cli-linux`
 
@@ -649,7 +656,8 @@ La ligne set -u demande au shell de signaler une erreur si une variable non déf
 4. MONTAGE DIRECTION (df -hT /mnt/win-direction) : vérifie si le partage Windows Direction est bien monté dans /mnt/win-direction, avec son type de système de fichiers et l'espace disponible.
 
 5. SSH CLE (ssh -o BatchMode=yes ...) : teste la connexion SSH vers ehiwinter@192.168.56.10 uniquement par clé (sans demander de mot de passe interactif) et affiche SSH_KEY_OK si ça passe, ou SSH_KEY_FAIL sinon.
-![[Image collée (9).png]]
+
+![Exécution de test-infra.sh sur cli-linux](images/Image%20coll%C3%A9e%20%289%29.png)
 
 ---
 
